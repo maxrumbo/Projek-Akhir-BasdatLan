@@ -41,7 +41,7 @@ DOCS_DIR = ROOT_DIR / "docs"
 
 DOCX_OUT = DOCS_DIR / "BDL_Kelompok2_Laporan.docx"
 PDF_OUT = DOCS_DIR / "BDL_Kelompok2_Laporan.pdf"
-GITHUB_URL = "https://github.com/boyharendy/Projek-Akhir-BasdatLan"
+GITHUB_URL = "https://github.com/maxrumbo/ValkeyDragonflydb_Benchmark"
 
 
 def _add_cover_page(doc) -> None:
@@ -725,7 +725,7 @@ def build_docx_report() -> Path:
     )
     add_code_block(
         doc,
-        "Projek-Akhir-BasdatLan/\n"
+        "ValkeyDragonflydb_Benchmark/\n"
         "├── .github/workflows/ci.yml        # Pipeline CI otomatis menjalankan pytest & validasi grafik\n"
         "├── .env.example                    # Templat variabel lingkungan (bind 127.0.0.1 & port host)\n"
         "├── docker-compose.yml              # Orkestrasi Valkey v9.2.2 (6379) & DragonflyDB v2.2.0 (6380)\n"

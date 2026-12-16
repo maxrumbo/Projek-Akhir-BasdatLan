@@ -1,6 +1,6 @@
 # Benchmark Basis Data NoSQL untuk Kebutuhan AI: Valkey vs DragonflyDB
 
-[![CI](https://github.com/boyharendy/Projek-Akhir-BasdatLan/actions/workflows/ci.yml/badge.svg)](https://github.com/boyharendy/Projek-Akhir-BasdatLan/actions/workflows/ci.yml)
+[![CI](https://github.com/maxrumbo/ValkeyDragonflydb_Benchmark/actions/workflows/ci.yml/badge.svg)](https://github.com/maxrumbo/ValkeyDragonflydb_Benchmark/actions/workflows/ci.yml)
 
 **Mata Kuliah:** 12S3102 Basis Data Lanjut — Fakultas Informatika dan Teknik Elektro (FITE), Institut Teknologi Del  
 **Program Studi:** S1 Sistem Informasi  
@@ -81,7 +81,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\test-databases.ps1
 ## Struktur Repositori
 
 ```text
-Projek-Akhir-BasdatLan/
+ValkeyDragonflydb_Benchmark/
 ├── .github/workflows/ci.yml        # GitHub Actions CI: otomatis menjalankan pytest & validasi generator grafik
 ├── .env.example                    # Templat konfigurasi port & bind localhost (salin ke .env)
 ├── docker-compose.yml              # Konfigurasi kontainer Valkey v9.2.2 (6379) & DragonflyDB v2.2.0 (6380)
