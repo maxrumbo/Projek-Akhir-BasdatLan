@@ -375,7 +375,7 @@ def build_docx_report() -> Path:
     add_body_paragraph(
         doc,
         "Skrip benchmark dibangun secara modular (src/dataset.py, src/metrics.py, src/benchmark_runner.py) dan "
-        "diverifikasi terlebih dahulu dengan 6 unit test otomatis menggunakan pytest (tests/test_benchmark_components.py). "
+        "diverifikasi terlebih dahulu dengan 9 unit test otomatis menggunakan pytest (tests/test_benchmark_components.py). "
         "Sebelum setiap pengulangan (Run 1, Run 2, Run 3), basis data dibersihkan penuh (FLUSHALL) agar kondisi awal "
         "setara. Lima jenis beban kerja yang diuji pada tiap pengulangan meliputi:",
     )
@@ -393,7 +393,7 @@ def build_docx_report() -> Path:
     add_figure(
         doc,
         SCREENSHOTS_DIR / "04_benchmark_execution.png",
-        "Gambar 4. Bukti eksekusi langsung skrip benchmark 3 pengulangan penuh pada Valkey dan DragonflyDB beserta hasil 6/6 unit test pytest.",
+        "Gambar 4. Bukti eksekusi langsung skrip benchmark 3 pengulangan penuh pada Valkey dan DragonflyDB beserta hasil 9/9 unit test pytest.",
         width_inches=6.1,
     )
     add_figure(
@@ -708,7 +708,7 @@ def build_docx_report() -> Path:
         "Google Gemini) dalam pengerjaan tugas ini dengan batasan sebagai berikut:",
     )
     add_bullet_item(doc, "Membantu troubleshooting kendala instalasi Docker Desktop (WSL2 & timeout jaringan), perancangan struktur modular skrip benchmark Python (src/dataset.py, src/metrics.py, src/benchmark_runner.py), pembuatan skrip visualisasi grafik matplotlib, serta penyuntingan kerangka dan tata bahasa laporan.", bold_prefix="Bagian yang Dibantu AI: ")
-    add_bullet_item(doc, "Seluruh angka performansi, konsumsi RAM/disk, log konsol mentah, dan tangkapan layar merupakan hasil eksekusi asli yang benar-benar dijalankan pada kontainer Valkey v9.2.2 dan DragonflyDB v2.2.0 di mesin lokal. Tidak ada data eksperimen yang direkayasa. Seluruh 13 referensi ilmiah diverifikasi langsung judul, penulis, tahun, dan DOI/URL resminya, serta kode sumber diuji ulang menggunakan pytest (6/6 lulus) dan skrip verifikasi Docker (11/11 lulus).", bold_prefix="Verifikasi dan Validasi Mandiri: ")
+    add_bullet_item(doc, "Seluruh angka performansi, konsumsi RAM/disk, log konsol mentah, dan tangkapan layar merupakan hasil eksekusi asli yang benar-benar dijalankan pada kontainer Valkey v9.2.2 dan DragonflyDB v2.2.0 di mesin lokal. Tidak ada data eksperimen yang direkayasa. Seluruh 13 referensi ilmiah diverifikasi langsung judul, penulis, tahun, dan DOI/URL resminya, serta kode sumber diuji ulang menggunakan pytest (9/9 lulus) dan skrip verifikasi Docker (11/11 lulus).", bold_prefix="Verifikasi dan Validasi Mandiri: ")
 
     # ==================== BAB 8: DAFTAR PUSTAKA & LAMPIRAN ====================
     doc.add_page_break()

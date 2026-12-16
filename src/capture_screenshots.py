@@ -133,6 +133,10 @@ def _run_ps(command: str) -> str:
     return f"{out}\n{err}".strip() if err else out
 
 
+def _prompt(command: str) -> str:
+    return f"PS {ROOT_DIR}> {command}"
+
+
 def capture_all_screenshots() -> list[Path]:
     SCREENSHOTS_DIR.mkdir(parents=True, exist_ok=True)
     saved: list[Path] = []
@@ -145,17 +149,17 @@ def capture_all_screenshots() -> list[Path]:
     verify_out = _run_ps(r"powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-databases.ps1")
 
     lines_1 = [
-        r"PS E:\TUGAS\SEMESTER 5\BASDATLAN\BASDATLAN P\PA> docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'",
+        _prompt("docker ps --format 'table {{.Names}}\\t{{.Image}}\\t{{.Status}}\\t{{.Ports}}'"),
         *docker_ps.splitlines(),
         "",
-        r"PS E:\TUGAS\SEMESTER 5\BASDATLAN\BASDATLAN P\PA> docker images --format 'table {{.Repository}}\t{{.Tag}}\t{{.Size}}'",
+        _prompt("docker images --format 'table {{.Repository}}\\t{{.Tag}}\\t{{.Size}}'"),
         *docker_imgs.splitlines(),
         "",
-        r"PS E:\TUGAS\SEMESTER 5\BASDATLAN\BASDATLAN P\PA> docker exec valkey valkey-server --version; docker exec dragonfly dragonfly --version",
+        _prompt("docker exec valkey valkey-server --version; docker exec dragonfly dragonfly --version"),
         *valkey_ver.splitlines(),
         *dfly_ver.splitlines(),
         "",
-        r"PS E:\TUGAS\SEMESTER 5\BASDATLAN\BASDATLAN P\PA> .\scripts\test-databases.ps1",
+        _prompt(r".\scripts\test-databases.ps1"),
         *verify_out.splitlines(),
     ]
     saved.append(
@@ -175,17 +179,17 @@ def capture_all_screenshots() -> list[Path]:
     v_mem = _run_ps("docker exec valkey valkey-cli INFO memory | Select-String -Pattern 'used_memory_human|used_memory_rss_human|used_memory_peak_human|mem_allocator'")
 
     lines_2 = [
-        r"PS E:\TUGAS\SEMESTER 5\BASDATLAN\BASDATLAN P\PA> docker exec valkey valkey-cli PING",
+        _prompt("docker exec valkey valkey-cli PING"),
         *v_ping.splitlines(),
-        r"PS E:\TUGAS\SEMESTER 5\BASDATLAN\BASDATLAN P\PA> docker exec valkey valkey-cli DBSIZE",
+        _prompt("docker exec valkey valkey-cli DBSIZE"),
         *v_dbsize.splitlines(),
-        r"PS E:\TUGAS\SEMESTER 5\BASDATLAN\BASDATLAN P\PA> docker exec valkey valkey-cli HMGET doc:000001 title faculty category year relevance_score token_count",
+        _prompt("docker exec valkey valkey-cli HMGET doc:000001 title faculty category year relevance_score token_count"),
         *v_doc.splitlines(),
-        r"PS E:\TUGAS\SEMESTER 5\BASDATLAN\BASDATLAN P\PA> docker exec valkey valkey-cli ZCARD idx:relevance",
+        _prompt("docker exec valkey valkey-cli ZCARD idx:relevance"),
         *v_zcard.splitlines(),
-        r"PS E:\TUGAS\SEMESTER 5\BASDATLAN\BASDATLAN P\PA> docker exec valkey valkey-cli ZREVRANGE idx:relevance 0 4 WITHSCORES",
+        _prompt("docker exec valkey valkey-cli ZREVRANGE idx:relevance 0 4 WITHSCORES"),
         *v_zrange.splitlines(),
-        r"PS E:\TUGAS\SEMESTER 5\BASDATLAN\BASDATLAN P\PA> docker exec valkey valkey-cli INFO memory",
+        _prompt("docker exec valkey valkey-cli INFO memory"),
         *v_mem.splitlines(),
     ]
     saved.append(
@@ -205,17 +209,17 @@ def capture_all_screenshots() -> list[Path]:
     d_mem = _run_ps("docker exec dragonfly valkey-cli -p 6379 INFO memory | Select-String -Pattern 'used_memory_human|used_memory_rss_human|used_memory_peak_human|object_used_memory'")
 
     lines_3 = [
-        r"PS E:\TUGAS\SEMESTER 5\BASDATLAN\BASDATLAN P\PA> docker exec dragonfly valkey-cli -p 6379 PING",
+        _prompt("docker exec dragonfly valkey-cli -p 6379 PING"),
         *d_ping.splitlines(),
-        r"PS E:\TUGAS\SEMESTER 5\BASDATLAN\BASDATLAN P\PA> docker exec dragonfly valkey-cli -p 6379 DBSIZE",
+        _prompt("docker exec dragonfly valkey-cli -p 6379 DBSIZE"),
         *d_dbsize.splitlines(),
-        r"PS E:\TUGAS\SEMESTER 5\BASDATLAN\BASDATLAN P\PA> docker exec dragonfly valkey-cli -p 6379 HMGET doc:000001 title faculty category year relevance_score token_count",
+        _prompt("docker exec dragonfly valkey-cli -p 6379 HMGET doc:000001 title faculty category year relevance_score token_count"),
         *d_doc.splitlines(),
-        r"PS E:\TUGAS\SEMESTER 5\BASDATLAN\BASDATLAN P\PA> docker exec dragonfly valkey-cli -p 6379 ZCARD idx:relevance",
+        _prompt("docker exec dragonfly valkey-cli -p 6379 ZCARD idx:relevance"),
         *d_zcard.splitlines(),
-        r"PS E:\TUGAS\SEMESTER 5\BASDATLAN\BASDATLAN P\PA> docker exec dragonfly valkey-cli -p 6379 ZREVRANGE idx:relevance 0 4 WITHSCORES",
+        _prompt("docker exec dragonfly valkey-cli -p 6379 ZREVRANGE idx:relevance 0 4 WITHSCORES"),
         *d_zrange.splitlines(),
-        r"PS E:\TUGAS\SEMESTER 5\BASDATLAN\BASDATLAN P\PA> docker exec dragonfly valkey-cli -p 6379 INFO memory",
+        _prompt("docker exec dragonfly valkey-cli -p 6379 INFO memory"),
         *d_mem.splitlines(),
     ]
     saved.append(
@@ -236,10 +240,10 @@ def capture_all_screenshots() -> list[Path]:
     bench_log = [ln.strip("\r") for ln in bench_text.splitlines() if ln.strip()]
     pytest_out = _run_ps("pytest -v")
     lines_4 = [
-        r"PS E:\TUGAS\SEMESTER 5\BASDATLAN\BASDATLAN P\PA> python -u -m src.benchmark_runner",
+        _prompt("python -u -m src.benchmark_runner"),
         *bench_log,
         "",
-        r"PS E:\TUGAS\SEMESTER 5\BASDATLAN\BASDATLAN P\PA> pytest -v",
+        _prompt("pytest -v"),
         *[ln for ln in pytest_out.splitlines() if "PASSED" in ln or "passed in" in ln or "collected" in ln],
     ]
     saved.append(
@@ -261,10 +265,10 @@ def capture_all_screenshots() -> list[Path]:
     nv_clean = [ln.strip() for ln in nv_text.replace("\r", "\n").splitlines() if "requests per second" in ln]
     nd_clean = [ln.strip() for ln in nd_text.replace("\r", "\n").splitlines() if "requests per second" in ln]
     lines_5 = [
-        r"PS E:\TUGAS\SEMESTER 5\BASDATLAN\BASDATLAN P\PA> docker exec valkey valkey-benchmark -h valkey -p 6379 -t set,get -n 100000 -c 50 -P 16 -q",
+        _prompt("docker exec valkey valkey-benchmark -h valkey -p 6379 -t set,get -n 100000 -c 50 -P 16 -q"),
         *nv_clean,
         "",
-        r"PS E:\TUGAS\SEMESTER 5\BASDATLAN\BASDATLAN P\PA> docker exec valkey valkey-benchmark -h dragonfly -p 6379 -t set,get -n 100000 -c 50 -P 16 -q",
+        _prompt("docker exec valkey valkey-benchmark -h dragonfly -p 6379 -t set,get -n 100000 -c 50 -P 16 -q"),
         *nd_clean,
     ]
     saved.append(
